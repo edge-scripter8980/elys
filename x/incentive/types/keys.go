@@ -21,4 +21,3 @@ func KeyPrefix(p string) []byte {
 var (
 	FeePoolKey = []byte{0x00} // key for global distribution state
 )
-
