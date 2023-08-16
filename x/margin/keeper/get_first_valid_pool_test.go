@@ -13,7 +13,7 @@ import (
 
 func TestGetFirstValidPool_NoPoolID(t *testing.T) {
 	mockAmm := new(mocks.AmmKeeper)
-	keeper := keeper.NewKeeper(nil, nil, nil, "cosmos1ysxv266l8w76lq0vy44ktzajdr9u9yhlxzlvga", mockAmm, nil)
+	k := keeper.NewKeeper(nil, nil, nil, "cosmos1ysxv266l8w76lq0vy44ktzajdr9u9yhlxzlvga", mockAmm, nil)
 
 	ctx := sdk.Context{} // mock or setup a context
 	borrowAsset := "testAsset"
@@ -21,7 +21,7 @@ func TestGetFirstValidPool_NoPoolID(t *testing.T) {
 	// Mock behavior
 	mockAmm.On("GetAllPoolIdsWithDenom", ctx, borrowAsset).Return([]uint64{})
 
-	_, err := keeper.GetFirstValidPool(ctx, borrowAsset)
+	_, err := k.GetFirstValidPool(ctx, borrowAsset)
 
 	// Expect an error about invalid borrowing asset
 	assert.True(t, errors.Is(err, types.ErrInvalidBorrowingAsset))
@@ -30,7 +30,7 @@ func TestGetFirstValidPool_NoPoolID(t *testing.T) {
 
 func TestGetFirstValidPool_ValidPoolID(t *testing.T) {
 	mockAmm := new(mocks.AmmKeeper)
-	keeper := keeper.NewKeeper(nil, nil, nil, "cosmos1ysxv266l8w76lq0vy44ktzajdr9u9yhlxzlvga", mockAmm, nil)
+	k := keeper.NewKeeper(nil, nil, nil, "cosmos1ysxv266l8w76lq0vy44ktzajdr9u9yhlxzlvga", mockAmm, nil)
 
 	ctx := sdk.Context{} // mock or setup a context
 	borrowAsset := "testAsset"
@@ -38,7 +38,7 @@ func TestGetFirstValidPool_ValidPoolID(t *testing.T) {
 	// Mock behavior
 	mockAmm.On("GetAllPoolIdsWithDenom", ctx, borrowAsset).Return([]uint64{42, 43, 44})
 
-	poolID, err := keeper.GetFirstValidPool(ctx, borrowAsset)
+	poolID, err := k.GetFirstValidPool(ctx, borrowAsset)
 
 	// Expect no error and the first pool ID to be returned
 	assert.Nil(t, err)
