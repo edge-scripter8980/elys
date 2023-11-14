@@ -35,28 +35,16 @@ func (k msgServer) CommitLiquidTokens(goCtx context.Context, msg *types.MsgCommi
 	if err != nil {
 		return nil, sdkerrors.Wrap(sdkerrors.ErrInsufficientFunds, fmt.Sprintf("unable to send deposit tokens: %v", depositCoins))
 	}
-	// burn the deposited coins
-	err = k.bankKeeper.BurnCoins(ctx, types.ModuleName, depositCoins)
-	if err != nil {
-		return nil, sdkerrors.Wrap(sdkerrors.ErrInsufficientFunds, "unable to burn deposit tokens")
-	}
 
 	// Get the Commitments for the creator
-	commitments, found := k.GetCommitments(ctx, msg.Creator)
-	if !found {
-		commitments = types.Commitments{
-			Creator:          msg.Creator,
-			CommittedTokens:  []*types.CommittedTokens{},
-			RewardsUnclaimed: []*types.RewardsUnclaimed{},
-		}
-	}
+	commitments := k.GetCommitments(ctx, msg.Creator)
 
 	// Update the commitments
-	commitments.AddCommitedTokens(msg.Denom, msg.Amount, uint64(ctx.BlockTime().Unix())+msg.MinLock)
+	commitments.AddCommittedTokens(msg.Denom, msg.Amount, uint64(ctx.BlockTime().Unix())+msg.MinLock)
 	k.SetCommitments(ctx, commitments)
 
 	// Emit Hook commitment changed
-	k.AfterCommitmentChange(ctx, msg.Creator, sdk.NewCoin(msg.Denom, msg.Amount))
+	k.AfterCommitmentChange(ctx, msg.Creator, sdk.Coins{sdk.NewCoin(msg.Denom, msg.Amount)})
 
 	// Emit blockchain event
 	ctx.EventManager().EmitEvent(
