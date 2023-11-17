@@ -14,10 +14,6 @@ import (
 
 var _ = strconv.Itoa(0)
 
-const (
-	flagTakeProfitPrice = "take-profit"
-)
-
 func CmdOpen() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "open [position] [leverage] [collateral-asset] [collateral-amount] [borrow-asset] [flags]",
