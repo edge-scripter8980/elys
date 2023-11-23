@@ -17,15 +17,13 @@ func (m *Messenger) msgCreatePool(ctx sdk.Context, contractAddr sdk.AccAddress, 
 
 	msgServer := ammkeeper.NewMsgServerImpl(*m.keeper)
 
-	msgCreatePool := ammtypes.NewMsgCreatePool(msg.Sender, msg.PoolParams, msg.PoolAssets)
-
-	if err := msgCreatePool.ValidateBasic(); err != nil {
-		return nil, nil, errorsmod.Wrap(err, "failed validating msgCreatePool")
+	if err := msg.ValidateBasic(); err != nil {
+		return nil, nil, errorsmod.Wrap(err, "failed validating msg")
 	}
 
 	res, err := msgServer.CreatePool(
 		sdk.WrapSDKContext(ctx),
-		msgCreatePool,
+		msg,
 	)
 	if err != nil {
 		return nil, nil, errorsmod.Wrap(err, "create pool msg")
