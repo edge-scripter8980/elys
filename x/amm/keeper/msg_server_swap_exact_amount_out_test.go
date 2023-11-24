@@ -182,6 +182,7 @@ func (suite *KeeperTestSuite) TestMsgServerSwapExactAmountOut() {
 					Routes:           tc.swapRoutes,
 					TokenOut:         tc.tokenOut,
 					TokenInMaxAmount: tc.tokenInMax,
+					Discount:         sdk.ZeroDec(),
 				})
 			if !tc.expPass {
 				suite.Require().Error(err)
